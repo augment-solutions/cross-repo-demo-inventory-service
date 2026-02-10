@@ -1,0 +1,27 @@
+[package]
+name = "event-driven-common"
+version = "1.0.0"
+edition = "2021"
+authors = ["Event-Driven Stack Team"]
+
+[dependencies]
+redis = { version = "0.24", features = ["tokio-comp", "streams"] }
+tokio = { version = "1.35", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+anyhow = "1.0"
+thiserror = "1.0"
+
+# OpenTelemetry (Apache 2.0 licensed - 100% open source)
+opentelemetry = { version = "0.20", features = ["trace", "rt-tokio"] }
+opentelemetry_sdk = { version = "0.20", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.13", features = ["tonic"] }
+tracing-opentelemetry = "0.21"
+
+[dev-dependencies]
+tokio-test = "0.4"
+

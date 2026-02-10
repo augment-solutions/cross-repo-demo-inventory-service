@@ -1,0 +1,60 @@
+[package]
+name = "inventory-service"
+version = "1.0.0"
+edition = "2021"
+authors = ["Event-Driven Stack Team"]
+
+[dependencies]
+# Web framework
+actix-web = "4.4"
+actix-rt = "2.9"
+
+# Database
+diesel = { version = "2.1", features = ["postgres", "uuid", "chrono", "r2d2", "numeric"] }
+diesel_migrations = "2.1"
+
+# Redis
+redis = { version = "0.24", features = ["tokio-comp", "streams", "connection-manager"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# UUID and time
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+bigdecimal = { version = "0.4", features = ["serde"] }
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+tracing-actix-web = "0.7"
+
+# OpenTelemetry (Apache 2.0 licensed - 100% open source)
+opentelemetry = { version = "0.20", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.13", features = ["tonic", "metrics"] }
+opentelemetry_sdk = { version = "0.20", features = ["rt-tokio"] }
+tracing-opentelemetry = "0.21"
+opentelemetry-semantic-conventions = "0.12"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Environment variables
+dotenv = "0.15"
+envy = "0.4"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# Shared library (path is relative to Docker build context)
+event-driven-common = { path = "/shared/rust-common" }
+
+[dev-dependencies]
+actix-test = "0.1"
+mockall = "0.12"
+
